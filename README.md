@@ -17,9 +17,9 @@ Official open-source codebase and reproducible multi-agent benchmarks for:
 **Grounded Belief Sheaves (GBS)**, implemented as a drop-in middleware controller (**GBS-Orch**), is a model-agnostic coordination framework for teams of closed-source and open-weights LLM agents. Operating strictly on structured JSON outputs—without model weights, fine-tuning, or model token output probabilities—it splits the work cleanly between LLM workers and a lightweight mathematical solver:
 
 1. **Structured beliefs anchored to verified tools:** Alongside its regular task response, each LLM worker outputs a compact numeric `belief_vector` representing its local claims, while outputs from any domain-specific deterministic verifier (for example, schema linters, unit tests, database queries, or verified document excerpts) act as immovable ground-truth anchors.
-2. **Noise-calibrated contradiction detection (O1):** Models cross-role compatibility as an augmented cellular sheaf and calibrates a global contradiction score (via pooled covariance shrinkage and split-conformal thresholds) to separate genuine conflicts from ordinary LLM extraction noise (Proposition 1).
-3. **Unified constraint-and-agent fault localization (O2):** When a genuine contradiction is detected, GBS-Orch halts peer debate and scores both broken cross-role rules and potentially hallucinating agents on a single statistical scale (via an exact leave-one-out generalized likelihood ratio test), calling expensive external verifiers only on the single highest-value target (Theorem 1).
-4. **Sycophancy suppression & low token cost (O3):** Grounded tool anchors stabilize multi-round convergence so confident peers cannot pull correct agents into wrong answers (Proposition 2). When only minor drift occurs, GBS-Orch re-prompts only the few disagreeing agents on their conflicting fields—replacing quadratic all-to-all debate with near-linear API call cost.
+2. **Noise-calibrated contradiction detection:** Models cross-role compatibility as an augmented cellular sheaf and calibrates a global contradiction score (via pooled covariance shrinkage and split-conformal thresholds) to separate genuine conflicts from ordinary LLM extraction noise.
+3. **Unified constraint-and-agent fault localization:** When a genuine contradiction is detected, GBS-Orch halts peer debate and scores both broken cross-role rules and potentially hallucinating agents on a single statistical scale (via an exact leave-one-out generalized likelihood ratio test), calling expensive external verifiers only on the single highest-value target.
+4. **Sycophancy suppression & low token cost:** Grounded tool anchors stabilize multi-round convergence so confident peers cannot pull correct agents into wrong answers. When only minor drift occurs, GBS-Orch re-prompts only the few disagreeing agents on their conflicting fields—replacing quadratic all-to-all debate with near-linear API call cost.
 
 ---
 
@@ -36,16 +36,16 @@ Although *sheaf theory* originates in abstract algebraic topology, **cellular sh
 * **Justin Curry**, [*Sheaves, Cosheaves and Applications*](https://arxiv.org/abs/1303.3255) (PhD thesis, University of Pennsylvania, 2014) — comprehensive reference on cellular sheaves for data fusion and network consistency.
 * **Michael Robinson**, *Topological Signal Processing* (Springer, 2014) — applied perspective on using sheaves to detect local-to-global inconsistencies in noisy multi-sensor data.
 * **Jakob Hansen & Robert Ghrist**, [*Toward a Spectral Theory of Cellular Sheaves*](https://doi.org/10.1007/s41468-019-00038-7) (*J. Appl. Comput. Topol.*, 2019) and [*Opinion Dynamics on Discourse Sheaves*](https://doi.org/10.1137/20M1341088) (*SIAM J. Appl. Math.*, 2021) — foundational papers on sheaf Laplacians, harmonic extension, and stubborn boundary nodes directly extended by GBS-Orch.
-* **Mohammad Pirani & Shreyas Sundaram**, [*On the Smallest Eigenvalue of Grounded Laplacian Matrices*](https://doi.org/10.1109/TAC.2015.2444191) (*IEEE Trans. Autom. Control*, 2016) — grounded spectral-gap analysis underlying the sycophancy stability guarantee (Proposition 2).
+* **Mohammad Pirani & Shreyas Sundaram**, [*On the Smallest Eigenvalue of Grounded Laplacian Matrices*](https://doi.org/10.1109/TAC.2015.2444191) (*IEEE Trans. Autom. Control*, 2016) — grounded spectral-gap analysis explaining why pinning verified anchors keeps peer-sycophancy error bounded.
 
-### 3. Noise Calibration, Concentration & Conformal Prediction (O1)
+### 3. Noise Calibration, Concentration & Conformal Prediction
 * **Roman Vershynin**, [*High-Dimensional Probability: An Introduction with Applications in Data Science*](https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-2.pdf) (Cambridge University Press; free PDF) — clear introduction to sub-Gaussian random vectors and quadratic-form concentration (Hanson–Wright inequality).
-* **Daniel Hsu, Sham M. Kakade & Tong Zhang**, [*A Tail Inequality for Quadratic Forms of Subgaussian Random Vectors*](https://doi.org/10.1214/ECP.v17-2079) (*Electron. Commun. Probab.*, 2012) — tail bound for projected quadratic statistics used in Proposition 1.
+* **Daniel Hsu, Sham M. Kakade & Tong Zhang**, [*A Tail Inequality for Quadratic Forms of Subgaussian Random Vectors*](https://doi.org/10.1214/ECP.v17-2079) (*Electron. Commun. Probab.*, 2012) — tail bound for projected quadratic statistics used to calibrate the global contradiction threshold.
 * **Olivier Ledoit & Michael Wolf**, [*A Well-Conditioned Estimator for Large-Dimensional Covariance Matrices*](https://doi.org/10.1016/S0047-259X(03)00096-4) (*J. Multivariate Anal.*, 2004) — pooled shrinkage covariance estimation used in Tier-1 noise calibration.
 * **Anastasios N. Angelopoulos & Stephen Bates**, [*Conformal Prediction: A Gentle Introduction*](https://doi.org/10.1561/2200000101) (*Found. Trends Mach. Learn.*, 2023) — intuitive tutorial on distribution-free split-conformal calibration used for finite-sample false-alarm control.
 
-### 4. Leverage & Leave-One-Out Diagnostics (O2)
-* **R. Dennis Cook & Sanford Weisberg**, *Residuals and Influence in Regression* (Chapman & Hall, 1982) — classic text on hat-matrix leverage, studentized residuals, and leave-one-out deletion diagnostics that Theorem 1 generalizes to vector-stalk cellular sheaves via Schur complements.
+### 4. Leverage & Leave-One-Out Diagnostics
+* **R. Dennis Cook & Sanford Weisberg**, *Residuals and Influence in Regression* (Chapman & Hall, 1982) — classic text on hat-matrix leverage, studentized residuals, and leave-one-out deletion diagnostics generalized here to vector-stalk cellular sheaves via Schur complements for fault localization.
 
 ---
 
@@ -74,17 +74,17 @@ Evaluated across five commercial and open-weights endpoints (`gemini-2.5-flash-l
 ```text
 gbs-orch/
 ├── belief_sheaves/                  # Core Python library (NumPy / SciPy)
-│   ├── sheaf.py                     # Augmented Dirichlet-pinned cellular sheaf (Eq. 1–6)
+│   ├── sheaf.py                     # Augmented Dirichlet-pinned cellular sheaf representation
 │   ├── solver.py                    # Cholesky solver, convex-cone active-set QP, Schur GLRT, spectral gap
 │   ├── calibration.py               # Ledoit–Wolf pooled shrinkage, chi^2/HKZ/F & split-conformal thresholds
 │   ├── llm_client.py                # Provider-agnostic JSON clients (OpenAI-compatible/Anthropic/Gemini/Mock)
-│   ├── orchestrator.py              # GBS-Orch closed-loop controller (Algorithm 1) & ablation switches
+│   ├── orchestrator.py              # GBS-Orch closed-loop middleware controller & ablation switches
 │   └── baselines.py                 # All-to-All MAD, Long-Context Arbiter, Pairwise NLI, Structured MAX-SAT
-├── experiments/                     # Objective-aligned benchmark suite (Section 5)
-│   ├── synthetic_verify.py          # Monte Carlo verification of Propositions 1–2 & Theorem 1
-│   ├── exp1_openapi_contracts.py    # Exp. 1: 5-agent OpenAPI 3.0 Contract Reconciliation (O1, O2)
-│   ├── exp2_contractnli.py          # Exp. 2: Partitioned ContractNLI Legal Auditing (O1, O2)
-│   ├── exp3_mmlu_sycophancy.py      # Exp. 3: MMLU-Pro Peacemaker/Troublemaker Pinning Sweep (O3)
+├── experiments/                     # Multi-agent benchmark suite
+│   ├── synthetic_verify.py          # Synthetic Monte Carlo validation of detection, localization & stability
+│   ├── exp1_openapi_contracts.py    # Exp. 1: 5-agent OpenAPI 3.0 contract reconciliation
+│   ├── exp2_contractnli.py          # Exp. 2: Partitioned ContractNLI legal auditing
+│   ├── exp3_mmlu_sycophancy.py      # Exp. 3: MMLU-Pro peer-sycophancy pinning sweep
 │   ├── live_runner.py               # Concurrent live multi-vendor API runner + bootstrap CI & LaTeX export
 │   └── run_all.py                   # Offline synthetic + dry-run benchmark CLI
 ├── tests/                           # 17 mathematical & end-to-end pytest unit tests
@@ -295,7 +295,7 @@ uv run python -m experiments.run_all \
   --out-dir results/dry_run
 ```
 
-#### Live 5-Vendor Experiments (Section 5)
+#### Live 5-Vendor Experiments
 Set `LLM_API_KEY` (and optionally `--base-url` for your OpenAI-compatible gateway) and run:
 
 ```bash
