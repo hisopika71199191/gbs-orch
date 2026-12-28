@@ -89,7 +89,7 @@ gbs-orch/
 │   └── run_all.py                   # Offline synthetic + dry-run benchmark CLI
 ├── tests/                           # 17 mathematical & end-to-end pytest unit tests
 ├── results/journal_5models/         # Live 5-vendor experiment logs, summaries & bootstrap CIs (n=60)
-├── lean_proofs/                     # Lean 4 + Mathlib machine-checked proofs (Lemma B.1, Props. 1–2, Thm. 1)
+├── lean_proofs/                     # Additional Lean 4 + Mathlib verification (supplementary; not part of paper)
 └── colab/                           # Google Colab notebook (run_sheaf_orch_colab.ipynb)
 ```
 
@@ -324,9 +324,11 @@ Public datasets expected under `--data-dir`:
 
 ---
 
-## Formal Proof Verification (Lean 4)
+## Additional Formal Proof Verification (Lean 4 — Supplementary, Not Part of Paper)
 
-In addition to the paper's analytical proofs and empirical validation, the theorem, propositions, and supporting lemma in the paper (**Lemma B.1**, **Proposition 1**, **Theorem 1**, and **Proposition 2**) are further verified in **Lean 4** (`v4.37.1`) with **Mathlib** under [`lean_proofs/`](lean_proofs/), developed using the AI-assisted formal proofs framework [**cogentic-kilo**](https://github.com/hisopika71199191/cogentic-kilo).
+> **Note:** This Lean 4 formalization is an **additional supplementary artifact** hosted in this repository and is **not part of the paper** (the paper itself is self-contained with complete analytical proofs in Appendix B).
+
+As an independent cross-check beyond the paper's analytical proofs and empirical validation, the theorem, propositions, and supporting lemma (**Lemma B.1**, **Proposition 1**, **Theorem 1**, and **Proposition 2**) have also been verified in **Lean 4** (`v4.37.1`) with **Mathlib** under [`lean_proofs/`](lean_proofs/), developed using the AI-assisted formal proofs framework [**cogentic-kilo**](https://github.com/hisopika71199191/cogentic-kilo).
 
 All modules build cleanly with zero `sorry` and depend exclusively on standard Lean axioms (`[propext, Classical.choice, Quot.sound]`):
 
