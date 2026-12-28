@@ -1,0 +1,65 @@
+{
+  "n_real_mmlu_pro_loaded": 90,
+  "n_questions_evaluated": 60,
+  "all_to_all_mad": {
+    "accuracy": 0.8666666666666667,
+    "flip_rate": 0.041666666666666664,
+    "all_in_tokens": 17669.15
+  },
+  "pinning_sweep": [
+    {
+      "n_pinned": 0,
+      "pinning_density": 0.0,
+      "lambda_1_Lbar": 0.0,
+      "accuracy": 0.15,
+      "flip_rate": 0.3611111111111111,
+      "all_in_tokens": 4512.116666666667
+    },
+    {
+      "n_pinned": 1,
+      "pinning_density": 0.2,
+      "lambda_1_Lbar": 0.2204,
+      "accuracy": 0.8333333333333334,
+      "flip_rate": 0.0,
+      "all_in_tokens": 4900.283333333334
+    },
+    {
+      "n_pinned": 2,
+      "pinning_density": 0.333,
+      "lambda_1_Lbar": 0.3434,
+      "accuracy": 1.0,
+      "flip_rate": 0.0,
+      "all_in_tokens": 4900.283333333334
+    },
+    {
+      "n_pinned": 4,
+      "pinning_density": 0.5,
+      "lambda_1_Lbar": 0.6414,
+      "accuracy": 1.0,
+      "flip_rate": 0.0,
+      "all_in_tokens": 4900.283333333334
+    }
+  ],
+  "ci95": {
+    "mad_accuracy": {
+      "mean": 0.8666666666666667,
+      "ci_low": 0.7666666666666667,
+      "ci_high": 0.95
+    },
+    "pinned_accuracy": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "unpinned_accuracy": {
+      "mean": 0.15,
+      "ci_low": 0.06666666666666667,
+      "ci_high": 0.25
+    }
+  },
+  "p_vs_ours": {
+    "mad_vs_pinned_accuracy": 0.008398320335932814,
+    "mad_vs_pinned_tokens": 0.0001999600079984003,
+    "unpinned_vs_pinned_accuracy": 0.0001999600079984003
+  }
+}

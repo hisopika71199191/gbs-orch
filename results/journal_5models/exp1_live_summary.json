@@ -1,0 +1,374 @@
+{
+  "n_real_openapi_specs_loaded": 71,
+  "n_test_instances": 60,
+  "conformal_threshold": 5.008670890151003,
+  "metrics": {
+    "GroundedSheafOrch (Full)": {
+      "type1_err": 0.05,
+      "edge_top1": 0.8,
+      "agent_top1": 0.65,
+      "test_pass": 0.95,
+      "tool_calls": 1.15,
+      "all_in_tokens": 7547.5
+    },
+    "Ablation: w/o Noise Calibration": {
+      "type1_err": 0.45,
+      "edge_top1": 0.75,
+      "agent_top1": 0.75,
+      "test_pass": 0.9333333333333333,
+      "tool_calls": 1.4,
+      "all_in_tokens": 7932.783333333334
+    },
+    "Ablation: w/ Raw Residual": {
+      "type1_err": 0.0,
+      "edge_top1": 0.1,
+      "agent_top1": 0.1,
+      "test_pass": 0.9,
+      "tool_calls": 1.65,
+      "all_in_tokens": 7441.45
+    },
+    "Ablation: w/ Edge-Only": {
+      "type1_err": 0.0,
+      "edge_top1": 0.8,
+      "agent_top1": 0.0,
+      "test_pass": 0.7,
+      "tool_calls": 1.775,
+      "all_in_tokens": 7252.683333333333
+    },
+    "Ablation: w/o Pinning": {
+      "type1_err": 0.0,
+      "edge_top1": 0.7,
+      "agent_top1": 0.65,
+      "test_pass": 0.95,
+      "tool_calls": 1.2,
+      "all_in_tokens": 7239.916666666667
+    },
+    "Structured Symbolic / MAX-SAT": {
+      "type1_err": 0.55,
+      "edge_top1": 0.65,
+      "agent_top1": 0.5,
+      "test_pass": 0.9,
+      "tool_calls": 1.55,
+      "all_in_tokens": 6186.266666666666
+    },
+    "All-to-All MAD": {
+      "type1_err": 0.0,
+      "edge_top1": 0.0,
+      "agent_top1": 0.05,
+      "test_pass": 0.5166666666666667,
+      "tool_calls": 0.0,
+      "all_in_tokens": 22845.8
+    },
+    "Long-Context Arbiter": {
+      "type1_err": 0.45,
+      "edge_top1": 0.0,
+      "agent_top1": 0.0,
+      "test_pass": 0.31666666666666665,
+      "tool_calls": 0.65,
+      "all_in_tokens": 7518.916666666667
+    },
+    "Pairwise NLI Checker": {
+      "type1_err": 0.45,
+      "edge_top1": 0.5,
+      "agent_top1": 0.0,
+      "test_pass": 0.31666666666666665,
+      "tool_calls": 0.7,
+      "all_in_tokens": 8157.7
+    }
+  },
+  "ci95": {
+    "GroundedSheafOrch (Full)": {
+      "test_pass": {
+        "mean": 0.95,
+        "ci_low": 0.8833333333333333,
+        "ci_high": 1.0
+      },
+      "tokens": {
+        "mean": 7547.5,
+        "ci_low": 6960.9175,
+        "ci_high": 8215.204583333332
+      },
+      "agent_top1": {
+        "mean": 0.65,
+        "ci_low": 0.45,
+        "ci_high": 0.85
+      },
+      "edge_top1": {
+        "mean": 0.8,
+        "ci_low": 0.6,
+        "ci_high": 0.95
+      },
+      "type1": {
+        "mean": 0.05,
+        "ci_low": 0.0,
+        "ci_high": 0.15
+      }
+    },
+    "Ablation: w/o Noise Calibration": {
+      "test_pass": {
+        "mean": 0.9333333333333333,
+        "ci_low": 0.8666666666666667,
+        "ci_high": 0.9833333333333333
+      },
+      "tokens": {
+        "mean": 7932.783333333334,
+        "ci_low": 6682.850416666667,
+        "ci_high": 9590.95208333333
+      },
+      "agent_top1": {
+        "mean": 0.75,
+        "ci_low": 0.55,
+        "ci_high": 0.9012499999999932
+      },
+      "edge_top1": {
+        "mean": 0.75,
+        "ci_low": 0.55,
+        "ci_high": 0.9
+      },
+      "type1": {
+        "mean": 0.45,
+        "ci_low": 0.25,
+        "ci_high": 0.65
+      }
+    },
+    "Ablation: w/ Raw Residual": {
+      "test_pass": {
+        "mean": 0.9,
+        "ci_low": 0.8166666666666667,
+        "ci_high": 0.9666666666666667
+      },
+      "tokens": {
+        "mean": 7441.45,
+        "ci_low": 6881.225833333333,
+        "ci_high": 8072.459583333333
+      },
+      "agent_top1": {
+        "mean": 0.1,
+        "ci_low": 0.0,
+        "ci_high": 0.25
+      },
+      "edge_top1": {
+        "mean": 0.1,
+        "ci_low": 0.0,
+        "ci_high": 0.25
+      },
+      "type1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "Ablation: w/ Edge-Only": {
+      "test_pass": {
+        "mean": 0.7,
+        "ci_low": 0.5833333333333334,
+        "ci_high": 0.8166666666666667
+      },
+      "tokens": {
+        "mean": 7252.683333333333,
+        "ci_low": 6669.483333333334,
+        "ci_high": 7915.13
+      },
+      "agent_top1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "edge_top1": {
+        "mean": 0.8,
+        "ci_low": 0.6,
+        "ci_high": 0.95
+      },
+      "type1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "Ablation: w/o Pinning": {
+      "test_pass": {
+        "mean": 0.95,
+        "ci_low": 0.8833333333333333,
+        "ci_high": 1.0
+      },
+      "tokens": {
+        "mean": 7239.916666666667,
+        "ci_low": 6687.97375,
+        "ci_high": 7829.1575
+      },
+      "agent_top1": {
+        "mean": 0.65,
+        "ci_low": 0.45,
+        "ci_high": 0.85
+      },
+      "edge_top1": {
+        "mean": 0.7,
+        "ci_low": 0.5,
+        "ci_high": 0.9
+      },
+      "type1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "Structured Symbolic / MAX-SAT": {
+      "test_pass": {
+        "mean": 0.9,
+        "ci_low": 0.8166666666666667,
+        "ci_high": 0.9666666666666667
+      },
+      "tokens": {
+        "mean": 6186.266666666666,
+        "ci_low": 5760.065,
+        "ci_high": 6669.380416666666
+      },
+      "agent_top1": {
+        "mean": 0.5,
+        "ci_low": 0.3,
+        "ci_high": 0.75
+      },
+      "edge_top1": {
+        "mean": 0.65,
+        "ci_low": 0.45,
+        "ci_high": 0.85
+      },
+      "type1": {
+        "mean": 0.55,
+        "ci_low": 0.35,
+        "ci_high": 0.75
+      }
+    },
+    "All-to-All MAD": {
+      "test_pass": {
+        "mean": 0.5166666666666667,
+        "ci_low": 0.38333333333333336,
+        "ci_high": 0.65
+      },
+      "tokens": {
+        "mean": 22845.8,
+        "ci_low": 21500.575416666667,
+        "ci_high": 24313.62125
+      },
+      "agent_top1": {
+        "mean": 0.05,
+        "ci_low": 0.0,
+        "ci_high": 0.15
+      },
+      "edge_top1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "type1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "Long-Context Arbiter": {
+      "test_pass": {
+        "mean": 0.31666666666666665,
+        "ci_low": 0.2,
+        "ci_high": 0.43333333333333335
+      },
+      "tokens": {
+        "mean": 7518.916666666667,
+        "ci_low": 7094.984583333333,
+        "ci_high": 7998.582083333332
+      },
+      "agent_top1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "edge_top1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "type1": {
+        "mean": 0.45,
+        "ci_low": 0.25,
+        "ci_high": 0.7
+      }
+    },
+    "Pairwise NLI Checker": {
+      "test_pass": {
+        "mean": 0.31666666666666665,
+        "ci_low": 0.2,
+        "ci_high": 0.43333333333333335
+      },
+      "tokens": {
+        "mean": 8157.7,
+        "ci_low": 7726.95,
+        "ci_high": 8641.584583333333
+      },
+      "agent_top1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "edge_top1": {
+        "mean": 0.5,
+        "ci_low": 0.3,
+        "ci_high": 0.7
+      },
+      "type1": {
+        "mean": 0.45,
+        "ci_low": 0.25,
+        "ci_high": 0.65
+      }
+    }
+  },
+  "p_vs_ours": {
+    "Ablation: w/o Noise Calibration": {
+      "test_pass": 1.0,
+      "tokens": 0.6210757848430314,
+      "agent_top1": 0.6306738652269546,
+      "edge_top1": 1.0
+    },
+    "Ablation: w/ Raw Residual": {
+      "test_pass": 0.2491501699660068,
+      "tokens": 0.29054189162167565,
+      "agent_top1": 0.0015996800639872025,
+      "edge_top1": 0.0001999600079984003
+    },
+    "Ablation: w/ Edge-Only": {
+      "test_pass": 0.0001999600079984003,
+      "tokens": 0.010797840431913617,
+      "agent_top1": 0.0003999200159968006,
+      "edge_top1": 1.0
+    },
+    "Ablation: w/o Pinning": {
+      "test_pass": 1.0,
+      "tokens": 0.02959408118376325,
+      "agent_top1": 1.0,
+      "edge_top1": 0.5062987402519497
+    },
+    "Structured Symbolic / MAX-SAT": {
+      "test_pass": 0.5098980203959208,
+      "tokens": 0.0001999600079984003,
+      "agent_top1": 0.5110977804439112,
+      "edge_top1": 0.25414917016596683
+    },
+    "All-to-All MAD": {
+      "test_pass": 0.0001999600079984003,
+      "tokens": 0.0001999600079984003,
+      "agent_top1": 0.0005998800239952009,
+      "edge_top1": 0.0001999600079984003
+    },
+    "Long-Context Arbiter": {
+      "test_pass": 0.0001999600079984003,
+      "tokens": 0.8820235952809438,
+      "agent_top1": 0.0003999200159968006,
+      "edge_top1": 0.0001999600079984003
+    },
+    "Pairwise NLI Checker": {
+      "test_pass": 0.0001999600079984003,
+      "tokens": 0.0027994401119776045,
+      "agent_top1": 0.0003999200159968006,
+      "edge_top1": 0.14437112577484504
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "n_real_contractnli_docs_loaded": 123,
+  "n_test_instances": 60,
+  "conformal_threshold": 10.932629254127482,
+  "metrics": {
+    "GroundedSheafOrch (Full)": {
+      "cyclic_f1": 0.967741935483871,
+      "type1_err": 0.06666666666666667,
+      "top1_loc": 1.0,
+      "all_in_tokens": 6386.516666666666
+    },
+    "Ablation: w/o Convex-Cone (Linear Only)": {
+      "cyclic_f1": 0.967741935483871,
+      "type1_err": 0.06666666666666667,
+      "top1_loc": 1.0,
+      "all_in_tokens": 6961.533333333334
+    },
+    "Ablation: w/o Noise Calibration": {
+      "cyclic_f1": 0.6666666666666666,
+      "type1_err": 1.0,
+      "top1_loc": 0.8333333333333334,
+      "all_in_tokens": 3882.05
+    },
+    "Structured Symbolic / MAX-SAT": {
+      "cyclic_f1": 0.6666666666666666,
+      "type1_err": 1.0,
+      "top1_loc": 0.3333333333333333,
+      "all_in_tokens": 4112.05
+    },
+    "All-to-All MAD": {
+      "cyclic_f1": 0.2702702702702703,
+      "type1_err": 0.06666666666666667,
+      "top1_loc": 0.0,
+      "all_in_tokens": 12955.5
+    },
+    "Long-Context Arbiter": {
+      "cyclic_f1": 0.684931506849315,
+      "type1_err": 0.6,
+      "top1_loc": 0.4,
+      "all_in_tokens": 4077.233333333333
+    },
+    "Pairwise NLI Checker": {
+      "cyclic_f1": 0.6987951807228916,
+      "type1_err": 0.8,
+      "top1_loc": 0.13333333333333333,
+      "all_in_tokens": 4563.85
+    }
+  },
+  "ci95": {
+    "GroundedSheafOrch (Full)": {
+      "correct_flag": {
+        "mean": 0.9666666666666667,
+        "ci_low": 0.9166666666666666,
+        "ci_high": 1.0
+      },
+      "type1": {
+        "mean": 0.06666666666666667,
+        "ci_low": 0.0,
+        "ci_high": 0.16666666666666666
+      },
+      "top1": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "tokens": {
+        "mean": 6386.516666666666,
+        "ci_low": 5545.674166666667,
+        "ci_high": 7428.92875
+      }
+    },
+    "Ablation: w/o Convex-Cone (Linear Only)": {
+      "correct_flag": {
+        "mean": 0.9666666666666667,
+        "ci_low": 0.9166666666666666,
+        "ci_high": 1.0
+      },
+      "type1": {
+        "mean": 0.06666666666666667,
+        "ci_low": 0.0,
+        "ci_high": 0.16666666666666666
+      },
+      "top1": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "tokens": {
+        "mean": 6961.533333333334,
+        "ci_low": 5901.2195833333335,
+        "ci_high": 8182.724999999997
+      }
+    },
+    "Ablation: w/o Noise Calibration": {
+      "correct_flag": {
+        "mean": 0.5,
+        "ci_low": 0.36666666666666664,
+        "ci_high": 0.6333333333333333
+      },
+      "type1": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "top1": {
+        "mean": 0.8333333333333334,
+        "ci_low": 0.7,
+        "ci_high": 0.9666666666666667
+      },
+      "tokens": {
+        "mean": 3882.05,
+        "ci_low": 3669.6920833333334,
+        "ci_high": 4110.407499999999
+      }
+    },
+    "Structured Symbolic / MAX-SAT": {
+      "correct_flag": {
+        "mean": 0.5,
+        "ci_low": 0.36666666666666664,
+        "ci_high": 0.6333333333333333
+      },
+      "type1": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "top1": {
+        "mean": 0.3333333333333333,
+        "ci_low": 0.16666666666666666,
+        "ci_high": 0.5
+      },
+      "tokens": {
+        "mean": 4112.05,
+        "ci_low": 3899.6920833333334,
+        "ci_high": 4340.407499999999
+      }
+    },
+    "All-to-All MAD": {
+      "correct_flag": {
+        "mean": 0.55,
+        "ci_low": 0.4166666666666667,
+        "ci_high": 0.6833333333333333
+      },
+      "type1": {
+        "mean": 0.06666666666666667,
+        "ci_low": 0.0,
+        "ci_high": 0.16666666666666666
+      },
+      "top1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "tokens": {
+        "mean": 12955.5,
+        "ci_low": 11947.210833333333,
+        "ci_high": 13984.533333333333
+      }
+    },
+    "Long-Context Arbiter": {
+      "correct_flag": {
+        "mean": 0.6166666666666667,
+        "ci_low": 0.5,
+        "ci_high": 0.7333333333333333
+      },
+      "type1": {
+        "mean": 0.6,
+        "ci_low": 0.43333333333333335,
+        "ci_high": 0.7666666666666667
+      },
+      "top1": {
+        "mean": 0.4,
+        "ci_low": 0.23333333333333334,
+        "ci_high": 0.5666666666666667
+      },
+      "tokens": {
+        "mean": 4077.233333333333,
+        "ci_low": 3848.51,
+        "ci_high": 4316.360416666667
+      }
+    },
+    "Pairwise NLI Checker": {
+      "correct_flag": {
+        "mean": 0.5833333333333334,
+        "ci_low": 0.45,
+        "ci_high": 0.7
+      },
+      "type1": {
+        "mean": 0.8,
+        "ci_low": 0.6658333333333334,
+        "ci_high": 0.9333333333333333
+      },
+      "top1": {
+        "mean": 0.13333333333333333,
+        "ci_low": 0.03333333333333333,
+        "ci_high": 0.26666666666666666
+      },
+      "tokens": {
+        "mean": 4563.85,
+        "ci_low": 4352.7525,
+        "ci_high": 4793.793333333334
+      }
+    }
+  },
+  "p_vs_ours": {
+    "Ablation: w/o Convex-Cone (Linear Only)": {
+      "correct_flag": 1.0,
+      "tokens": 0.1895620875824835,
+      "top1": 1.0
+    },
+    "Ablation: w/o Noise Calibration": {
+      "correct_flag": 0.0001999600079984003,
+      "tokens": 0.0001999600079984003,
+      "top1": 0.0593881223755249
+    },
+    "Structured Symbolic / MAX-SAT": {
+      "correct_flag": 0.0001999600079984003,
+      "tokens": 0.0001999600079984003,
+      "top1": 0.0001999600079984003
+    },
+    "All-to-All MAD": {
+      "correct_flag": 0.0001999600079984003,
+      "tokens": 0.0001999600079984003,
+      "top1": 0.0001999600079984003
+    },
+    "Long-Context Arbiter": {
+      "correct_flag": 0.0001999600079984003,
+      "tokens": 0.0001999600079984003,
+      "top1": 0.0001999600079984003
+    },
+    "Pairwise NLI Checker": {
+      "correct_flag": 0.0001999600079984003,
+      "tokens": 0.0001999600079984003,
+      "top1": 0.0001999600079984003
+    }
+  }
+}
